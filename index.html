@@ -3014,9 +3014,30 @@
             '2026-11-23': '勤労感謝の日'
         };
 
+        // 2027年の祝日データ
+        const holidays2027 = {
+            '2027-01-01': '元日',
+            '2027-01-11': '成人の日',
+            '2027-02-11': '建国記念の日',
+            '2027-02-23': '天皇誕生日',
+            '2027-03-21': '春分の日',
+            '2027-03-22': '振替休日',
+            '2027-04-29': '昭和の日',
+            '2027-05-03': '憲法記念日',
+            '2027-05-04': 'みどりの日',
+            '2027-05-05': 'こどもの日',
+            '2027-07-19': '海の日',
+            '2027-08-11': '山の日',
+            '2027-09-20': '敬老の日',
+            '2027-09-23': '秋分の日',
+            '2027-10-11': 'スポーツの日',
+            '2027-11-03': '文化の日',
+            '2027-11-23': '勤労感謝の日'
+        };
+
         // 祝日判定
         function isHoliday(dateStr) {
-            return holidays2025[dateStr] || holidays2026[dateStr] || null;
+            return holidays2025[dateStr] || holidays2026[dateStr] || holidays2027[dateStr] || null;
         }
         // データ構造
         let data = {
@@ -3030,9 +3051,9 @@
         };
 
         // 年間サマリー用の年
-        let annualYear = 2026;
+        let annualYear = new Date().getFullYear(); // 開いた日の年を初期表示
         // 表示中のHTML/JS版をPC・スマホで照合するための版番号（本体データとは分離）
-        const APP_VERSION = '2026.08.16.2';
+        const APP_VERSION = '2026.12.08.1';
         const APP_VERSION_KEY = 'workTrackerAppVersion';
 
         // 初期化
@@ -3942,8 +3963,10 @@
         // 法人カード締め期間別表示
         function renderCorporatePeriod() {
             // 締め期間を計算（オフセット付き）
+            // 当月表示で今日を含む期間になるよう、15日までは前月16日開始にする
+            const baseShift = new Date().getDate() >= 16 ? 0 : -1;
             let targetYear = currentYear;
-            let targetMonth = currentMonth + corporatePeriodOffset;
+            let targetMonth = currentMonth + baseShift + corporatePeriodOffset;
 
             // 月の調整
             while (targetMonth > 12) {
